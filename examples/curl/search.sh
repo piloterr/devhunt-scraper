@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/devhunt/search" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://devhunt.org/tools/ai
+  --data-urlencode query=mcp

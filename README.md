@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="DevHunt Scraper API by Piloterr – scrape DevHunt data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=devhunt-scraper"><img src="images/banner.png" alt="DevHunt Scraper API by Piloterr – scrape DevHunt data as JSON" width="100%"></a>
 </p>
 
 # DevHunt Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=devhunt-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr DevHunt Scraper API** lets you extract public data from DevHunt as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Devhunt Product API** — Fetch one DevHunt tool from its URL or slug.
-- **Devhunt Search API** — List DevHunt tools from the homepage, a category URL, or a keyword.
+- **Devhunt Product API** — Read one developer tool from DevHunt by URL or slug: pitch, website, categories, pricing, upvotes and comments, to research launches.
+- **Devhunt Search API** — List developer tools on DevHunt by keyword, category page or this week's homepage, with rank, upvotes and pricing, to follow new launches.
 
 Use it for startup discovery, competitor watch, lead generation, investment sourcing or market research on new products and tools.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Devhunt Product API](#devhunt-product-api) | `/v2/devhunt/product` | 100 | Fetch one DevHunt tool from its URL or slug. |
-| [Devhunt Search API](#devhunt-search-api) | `/v2/devhunt/search` | 100 | List DevHunt tools from the homepage, a category URL, or a keyword. |
+| [Devhunt Product API](#devhunt-product-api) | `/v2/devhunt/product` | 100 | Read one developer tool from DevHunt by URL or slug |
+| [Devhunt Search API](#devhunt-search-api) | `/v2/devhunt/search` | 100 | List developer tools on DevHunt by keyword, category page or this week's homepage, with rank, upvotes and pricing, to follow new launches. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for startup discovery, competitor watch, lead generation, investment sour
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=devhunt-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Devhunt Product API
 
-Fetch one DevHunt tool from its URL or slug.
+Read one developer tool from DevHunt by URL or slug: pitch, website, categories, pricing, upvotes and comments, to research launches.
 
 `GET | POST https://api.piloterr.com/v2/devhunt/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Fetch one DevHunt tool from its URL or slug.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A DevHunt tool URL or slug. |
+| `query` | string | ✅ | The tool to read: its DevHunt page URL (https://devhunt.org/tool/{slug}) or just the slug. |
 
 ### Python example
 
@@ -98,6 +98,7 @@ type DevhuntProduct = {
   updated_at?: string;
   description?: string;
   impressions?: number;
+  launched_on?: string;
   screenshots?: string[];
   published_at?: string;
   price_display?: string;
@@ -140,12 +141,12 @@ Example response from the API reference, abridged — real values depend on the 
   "url": "https://devhunt.org/tool/spring-prompt",
   "logo": "https://devhunt-images.b-cdn.net/1795599419393-gxjkwv-logo-220.png?width=160",
   "name": "Spring Prompt",
-  "rank": 1,
+  "rank": null,
   "slug": "spring-prompt",
   "price": 49,
   "pricing": "Subscription",
-  "tagline": "Self-improving prompt evals: score, rewrite & cut model costs (MCP, CI, SDK)",
-  "upvotes": 35,
+  "tagline": "The AI engineering toolkit for agents. Score your app's prompts, fix what fails",
+  "upvotes": 65,
   "website": "https://springprompt.com/?ref=devhunt",
   "currency": "USD",
   "features": [
@@ -157,15 +158,16 @@ Example response from the API reference, abridged — real values depend on the 
     "MCP"
   ],
   "updated_at": "2026-12-05",
-  "description": "Self-improving prompt evals: score, rewrite & cut model costs (MCP, CI, SDK) - In our published study, Claude Code's own rewrite of a sal…",
-  "impressions": 3132,
+  "description": "The AI engineering toolkit for agents. Score your app's prompts, fix what fails - Spring Prompt is the AI engineering toolkit for coding …",
+  "impressions": 5340,
+  "launched_on": "2026-12-08",
   "screenshots": [
     "https://devhunt-images.b-cdn.net/1795599419393-gxjkwv-logo-220.png?width=512",
     "https://devhunt-images.b-cdn.net/1796607669593-mmbwfz-card-3-gallery-1270x760.png?width=750"
   ],
   "published_at": "2026-12-08",
   "price_display": "$49",
-  "comments_count": 18,
+  "comments_count": 26,
   "maker_links_back": true
 }
 ```
@@ -174,31 +176,32 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `logo` | string |  |
-| `name` | string |  |
-| `rank` | integer |  |
-| `slug` | string |  |
-| `price` | integer |  |
-| `pricing` | string |  |
-| `tagline` | string |  |
-| `upvotes` | integer |  |
-| `website` | string |  |
-| `currency` | string |  |
-| `features` | string[] |  |
-| `categories` | string[] |  |
-| `updated_at` | string |  |
-| `description` | string |  |
-| `impressions` | integer |  |
-| `screenshots` | string[] |  |
-| `published_at` | string |  |
-| `price_display` | string |  |
-| `comments_count` | integer |  |
-| `maker_links_back` | boolean |  |
+| `url` | string | DevHunt page of the tool. |
+| `logo` | string | URL of the logo image. |
+| `name` | string | Name of the tool. |
+| `rank` | number | Launch ranking of the tool; null when the page shows none. |
+| `slug` | string | Identifier of the tool in its DevHunt URL. |
+| `price` | integer | Price announced on the page, in the given currency. |
+| `pricing` | string | Pricing model, for example Subscription. |
+| `tagline` | string | One-line pitch shown under the name. |
+| `upvotes` | integer | Number of upvotes from the community. |
+| `website` | string | Official website of the tool, as linked by DevHunt. |
+| `currency` | string | Currency code of the price. |
+| `features` | string[] | Feature list published for the tool. |
+| `categories` | string[] | Categories the tool is listed in. |
+| `updated_at` | string | Last update date of the page (YYYY-MM-DD). |
+| `description` | string | Summary text of the page; it may end with an ellipsis as published. |
+| `impressions` | integer | Number of impressions shown for the page. |
+| `launched_on` | string | Launch date of the tool on DevHunt (YYYY-MM-DD). |
+| `screenshots` | string[] | URLs of the gallery images. |
+| `published_at` | string | Publication date of the page (YYYY-MM-DD). |
+| `price_display` | string | Price formatted with its symbol. |
+| `comments_count` | integer | Number of comments on the page. |
+| `maker_links_back` | boolean | Whether the maker's website links back to DevHunt. |
 
 ## Devhunt Search API
 
-List DevHunt tools from the homepage, a category URL, or a keyword.
+List developer tools on DevHunt by keyword, category page or this week's homepage, with rank, upvotes and pricing, to follow new launches.
 
 `GET | POST https://api.piloterr.com/v2/devhunt/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -206,7 +209,7 @@ List DevHunt tools from the homepage, a category URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A keyword, the DevHunt homepage, or a /tools/{category} URL. Page belongs on the URL. |
+| `query` | string | ✅ | A keyword, the DevHunt homepage URL, or a category page URL. The page number goes inside the URL. |
 
 ### Python example
 
@@ -219,7 +222,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/devhunt/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://devhunt.org/tools/ai",
+        "query": "mcp",
     },
     timeout=120,
 )
@@ -234,22 +237,22 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 ```typescript
 type DevhuntSearch = {
   results?: {
-    id?: string;
+    id?: unknown;
     url?: string;
     logo?: string;
     name?: string;
     rank?: number;
     slug?: string;
-    pricing?: string;
+    pricing?: unknown;
     tagline?: string;
     upvotes?: number;
-    categories?: string[];
-    impressions?: number;
-    launched_on?: unknown;
-    upvotes_today?: number;
+    categories?: unknown[];
+    impressions?: unknown;
+    launched_on?: string;
+    upvotes_today?: unknown;
   }[];
   pagination?: {
-    next?: unknown;
+    next?: string;
     page?: number;
     per_page?: number;
     total_pages?: number;
@@ -258,7 +261,7 @@ type DevhuntSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://devhunt.org/tools/ai",
+  "query": "mcp",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/devhunt/search?${params}`, {
@@ -279,7 +282,7 @@ POST https://api.piloterr.com/v2/devhunt/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://devhunt.org/tools/ai"}
+{"query": "mcp"}
 ```
 </details>
 
@@ -291,30 +294,42 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "43476010",
-      "url": "https://devhunt.org/tool/spring-prompt",
-      "logo": "https://devhunt-images.b-cdn.net/1795599419393-gxjkwv-logo-220.png?width=128",
-      "name": "Spring Prompt",
+      "id": null,
+      "url": "https://devhunt.org/tool/articos-mcp",
+      "logo": "https://devhunt-images.b-cdn.net/1793010443035-u1mxvq-import.svg?width=64",
+      "name": "Articos MCP",
       "rank": 1,
-      "slug": "spring-prompt",
-      "pricing": "Subscription",
-      "tagline": "Self-improving prompt evals: score, rewrite & cut model costs (MCP, CI, SDK)",
-      "upvotes": 37,
-      "categories": [
-        "AI",
-        "MCP"
-      ],
-      "impressions": 3527,
-      "launched_on": null,
-      "upvotes_today": 2
+      "slug": "articos-mcp",
+      "pricing": null,
+      "tagline": "Test ideas and messaging with simulated buyers, in your MCP agent",
+      "upvotes": 91,
+      "categories": [],
+      "impressions": null,
+      "launched_on": "2026-10-27",
+      "upvotes_today": null
+    },
+    {
+      "id": null,
+      "url": "https://devhunt.org/tool/redditapis",
+      "logo": "https://devhunt-images.b-cdn.net/1792762382203-sogxws-rd-logo-220.png?width=64",
+      "name": "RedditAPIs",
+      "rank": 2,
+      "slug": "redditapis",
+      "pricing": null,
+      "tagline": "Reddit MCP server and Reddit API alternative for AI agents",
+      "upvotes": 82,
+      "categories": [],
+      "impressions": null,
+      "launched_on": "2026-10-27",
+      "upvotes_today": null
     }
   ],
   "pagination": {
-    "next": null,
+    "next": "https://devhunt.org/tools/mcp?page=2",
     "page": 1,
-    "per_page": 37,
-    "total_pages": 1,
-    "total_results": 37
+    "per_page": 50,
+    "total_pages": 5,
+    "total_results": 220
   }
 }
 ```
@@ -323,22 +338,22 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
-| `results[].id` | string |  |
+| `results[]` | object[] | Tools: id, name, slug, url, tagline, logo, rank, upvotes, upvotes_today, impressions, pricing, categories, launched_on |
+| `results[].id` | null |  |
 | `results[].url` | string |  |
 | `results[].logo` | string |  |
 | `results[].name` | string |  |
 | `results[].rank` | integer |  |
 | `results[].slug` | string |  |
-| `results[].pricing` | string |  |
+| `results[].pricing` | null |  |
 | `results[].tagline` | string |  |
 | `results[].upvotes` | integer |  |
-| `results[].categories` | string[] |  |
-| `results[].impressions` | integer |  |
-| `results[].launched_on` | null |  |
-| `results[].upvotes_today` | integer |  |
-| `pagination` | object |  |
-| `pagination.next` | null |  |
+| `results[].categories` | any[] |  |
+| `results[].impressions` | null |  |
+| `results[].launched_on` | string |  |
+| `results[].upvotes_today` | null |  |
+| `pagination` | object | page, per_page, total_results, total_pages, next |
+| `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | integer |  |
@@ -371,7 +386,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — DevHunt plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — DevHunt plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=devhunt-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -387,7 +402,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/devhunt/product` **100**, `/v2/devhunt/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/devhunt/product` **100**, `/v2/devhunt/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=devhunt-scraper) for plans.
 
 ### What data does the DevHunt API return?
 
@@ -426,20 +441,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=devhunt-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=devhunt-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=devhunt-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=devhunt-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>DevHunt is a trademark of its respective owner. This repository is not affiliated with or endorsed by DevHunt. Examples are released under the MIT license.</sub>

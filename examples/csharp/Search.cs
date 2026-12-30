@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://devhunt.org/tools/ai");
+    "query=" + Uri.EscapeDataString("mcp");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/devhunt/search?" + query);
 var body = await response.Content.ReadAsStringAsync();
